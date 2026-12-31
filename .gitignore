@@ -1,0 +1,15 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+~$*.xlsx
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Large raw data files (download reproducibly via script)
+03_Data/Raw/*.xlsx
+03_Data/Raw/*.csv
+03_Data/Raw/*.zip
