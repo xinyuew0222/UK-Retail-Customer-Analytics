@@ -259,8 +259,8 @@
 
     document.getElementById('metrics-01-audit').innerHTML = `
       <div class="mini-stat"><span class="mini-stat-label">Raw UCI Rows</span><span class="mini-stat-val">${fmtInt(totalRaw)}</span><span class="mini-stat-sub">Two workbook sheets</span></div>
-      <div class="mini-stat"><span class="mini-stat-label">Clean UK Merchandise</span><span class="mini-stat-val pos">710,655</span><span class="mini-stat-sub">66.6% retained before B2B split</span></div>
-      <div class="mini-stat"><span class="mini-stat-label">B2C Retail Buyers</span><span class="mini-stat-val">5,228</span><span class="mini-stat-sub">106 wholesale proxy separated</span></div>
+      <div class="mini-stat"><span class="mini-stat-label">Clean UK Merchandise</span><span class="mini-stat-val pos">710,655</span><span class="mini-stat-sub">66.6% retained before wholesale split</span></div>
+      <div class="mini-stat"><span class="mini-stat-label">Retail-proxy buyers</span><span class="mini-stat-val">5,228</span><span class="mini-stat-sub">106 wholesale proxy separated</span></div>
     `;
 
     document.getElementById('footer-01').innerHTML =
@@ -371,7 +371,9 @@
     `;
 
     // Heatmap View (age_month 1..12)
-    const cohortKeys = [...new Set(DATA.monthly.map((m) => m.cohort))].sort().slice(0, 22);
+    const cohortKeys = [
+      ...new Set(DATA.monthly.filter((m) => m.age_month >= 1 && m.age_month <= 12).map((m) => m.cohort))
+    ].sort();
     const byCohortAge = {};
     const cohortSize = {};
     DATA.monthly.forEach((m) => {
@@ -490,7 +492,7 @@
       const row = DATA.sensitivity.find((s) => s.cap === cap);
       const removed = 5334 - row.buyers;
       document.getElementById('m03-sensitivity-strip').innerHTML = `
-        <div class="mini-stat"><span class="mini-stat-label">Retail Buyers</span><span class="mini-stat-val">${fmtInt(row.buyers)}</span><span class="mini-stat-sub">${removed === 0 ? 'Unfiltered UK universe' : `${removed} wholesale proxy removed`}</span></div>
+        <div class="mini-stat"><span class="mini-stat-label">Retail-proxy buyers</span><span class="mini-stat-val">${fmtInt(row.buyers)}</span><span class="mini-stat-sub">${removed === 0 ? 'Unfiltered UK universe' : `${removed} wholesale proxy removed`}</span></div>
         <div class="mini-stat"><span class="mini-stat-label">Mean Invoice (AOV)</span><span class="mini-stat-val">${fmtGbp(row.aov, 0)}</span><span class="mini-stat-sub">${fmtInt(row.invoices)} clean invoices</span></div>
         <div class="mini-stat"><span class="mini-stat-label">Gross Retail Sales</span><span class="mini-stat-val">${fmtGbp(row.sales_gbp / 1e6, 2)}m</span><span class="mini-stat-sub">${row.frequency.toFixed(2)} invoices / buyer</span></div>
         <div class="mini-stat"><span class="mini-stat-label">Top 10% Sales Share</span><span class="mini-stat-val">${fmtPct(row.top10, 1)}</span><span class="mini-stat-sub">Top 20%: ${fmtPct(row.top20, 1)}</span></div>
@@ -577,7 +579,7 @@
     });
 
     document.getElementById('footer-03').innerHTML =
-      `<span>Source: Final 365 complete days (${fmtInt(DATA.reconciliation[0].active_buyers)} active buyers, ${fmtGbp(DATA.reconciliation[0].gross)} gross merchandise sales). Wholesale proxy flags accounts purchasing &ge;1,000 units on their first observed UK day (median first-day units: ${DATA.tail[0].median_units}; 99th pct: ${fmtInt(DATA.tail[0].p99)}; peak: ${fmtInt(DATA.tail[0].peak)}).</span>`;
+      `<span>Source: Final 365 complete days (${fmtInt(DATA.reconciliation[0].active_buyers)} active buyers, ${fmtGbp(DATA.reconciliation[0].gross)} gross merchandise sales). Segment results below remain fixed at the 1,000-unit baseline. Wholesale proxy flags accounts purchasing &ge;1,000 units on their first observed UK day (median first-day units: ${DATA.tail[0].median_units}; 99th pct: ${fmtInt(DATA.tail[0].p99)}; peak: ${fmtInt(DATA.tail[0].peak)}).</span>`;
   }
 
   /* -------------------- MODULE 04: £10,000 Budget Simulator -------------------- */
@@ -676,14 +678,14 @@
       const totalReserved = rows.reduce((a, r) => a + r.reserved, 0);
       const totalProjectedCost = rows.reduce((a, r) => a + r.projectedCost, 0);
       const totalProfit = rows.reduce((a, r) => a + r.profit, 0);
-      const blendedRoi = totalProjectedCost > 0 ? totalProfit / totalProjectedCost : 0;
+      const blendedRoiLabel = totalProjectedCost > 0 ? fmtPct(totalProfit / totalProjectedCost, 1) : 'N/A';
 
       // Summary strip
       document.getElementById('sim-summary-strip').innerHTML = `
         <div class="mini-stat"><span class="mini-stat-label">Funded Contacts</span><span class="mini-stat-val">${fmtInt(totalContacts)}</span><span class="mini-stat-sub">${rows.filter((r) => r.contacts > 0).map((r) => r.segment).join(' + ') || 'None profitable'}</span></div>
         <div class="mini-stat"><span class="mini-stat-label">Max Liability Reserved</span><span class="mini-stat-val">${fmtGbp(totalReserved)}</span><span class="mini-stat-sub">${fmtGbp(remaining)} held back from \u00A310,000</span></div>
         <div class="mini-stat"><span class="mini-stat-label">Expected Cash Outlay</span><span class="mini-stat-val">${fmtGbp(totalProjectedCost)}</span><span class="mini-stat-sub">Contacts + expected redemptions</span></div>
-        <div class="mini-stat"><span class="mini-stat-label">Modelled Net Contribution</span><span class="mini-stat-val ${totalProfit > 0 ? 'pos' : 'neg'}">${fmtGbp(totalProfit)}</span><span class="mini-stat-sub">Modelled ROI: ${fmtPct(blendedRoi, 1)}</span></div>
+        <div class="mini-stat"><span class="mini-stat-label">Modelled Net Contribution</span><span class="mini-stat-val ${totalProfit > 0 ? 'pos' : 'neg'}">${fmtGbp(totalProfit)}</span><span class="mini-stat-sub">Modelled ROI: ${blendedRoiLabel}</span></div>
       `;
 
       // Budget stacked bar
@@ -888,7 +890,7 @@
       }
       svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="${COLORS.slate}" stroke-width="2.5"/>`;
 
-      // Marker 1: Current Pilot (n = 296) — place label below-right away from ascending curve
+      // Marker 1: Current Pilot (n = 296)
       const px = xPos(pilotPerArm), py = yPos(pilotPower);
       svg += `
         <line x1="${px}" y1="${py}" x2="${px}" y2="${yPos(0)}" stroke="${COLORS.claret}" stroke-dasharray="3,3"/>
@@ -897,14 +899,14 @@
         <text x="${px + 12}" y="${Math.min(yPos(0) - 6, py + 18)}" font-size="11.5" font-weight="700" fill="${COLORS.claret}" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">Pilot (296/arm): ${fmtPct(pilotPower, 1)}</text>
       `;
 
-      // Marker 2: Required 80% Power — place label above-left away from ascending curve
+      // Marker 2: Required 80% Power
       if (reqPerArm <= maxN) {
         const rx = xPos(reqPerArm), ry = yPos(0.8);
         const placeLeft = rx > pL + 210;
         svg += `
           <line x1="${rx}" y1="${ry}" x2="${rx}" y2="${yPos(0)}" stroke="${COLORS.pine}" stroke-dasharray="3,3"/>
           <circle cx="${rx}" cy="${ry}" r="6" fill="${COLORS.pine}" stroke="#FFFFFF" stroke-width="2"
-                  data-tip="<strong>Confirmatory Trial (80% Power)</strong><br/>Required: ${fmtInt(reqPerArm)} / arm (${fmtInt(totalReq)} total)<br/>Est. runtime: ${totalWeeks} weeks at ${weekly}/wk"/>
+                  data-tip="<strong>Confirmatory Trial (80% Power)</strong><br/>Required: ${fmtInt(reqPerArm)} / arm (${fmtInt(totalReq)} total)<br/>Conversion readout: ${totalWeeks} weeks at ${weekly}/wk"/>
           <text x="${placeLeft ? rx - 12 : rx + 12}" y="${ry - 10}" text-anchor="${placeLeft ? 'end' : 'start'}" font-size="11.5" font-weight="700" fill="${COLORS.pine}" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">80% Power: ${fmtInt(reqPerArm)}/arm</text>
         `;
       } else {
@@ -916,12 +918,18 @@
       stage.innerHTML = svg;
       bindTooltips(stage);
 
+      const pilotPowered = pilotPower >= 0.8;
+      const pilotStatusCls = pilotPowered ? 'pos' : 'neg';
+      const pilotStatusNote = pilotPowered
+        ? 'Meets 80% threshold (does not replace independent confirmatory trial)'
+        : 'Underpowered for efficacy claim';
+
       document.getElementById('metrics-05-power').innerHTML = `
         <div class="mini-stat"><span class="mini-stat-label">Required per Arm (80%)</span><span class="mini-stat-val pos">${fmtInt(reqPerArm)}</span><span class="mini-stat-sub">${fmtInt(totalReq)} total randomised buyers</span></div>
-        <div class="mini-stat"><span class="mini-stat-label">Pilot Power (296/Arm)</span><span class="mini-stat-val neg">${fmtPct(pilotPower, 1)}</span><span class="mini-stat-sub">Underpowered for efficacy claim</span></div>
+        <div class="mini-stat"><span class="mini-stat-label">Pilot Power (296/Arm)</span><span class="mini-stat-val ${pilotStatusCls}">${fmtPct(pilotPower, 1)}</span><span class="mini-stat-sub">${pilotStatusNote}</span></div>
         <div class="mini-stat"><span class="mini-stat-label">Pilot MDE (80% Power)</span><span class="mini-stat-val">${fmtPp(pilotMde, 1)}</span><span class="mini-stat-sub">Min. detectable effect at n = 296</span></div>
-        <div class="mini-stat"><span class="mini-stat-label">Est. Confirmatory Runtime</span><span class="mini-stat-val">${totalWeeks} weeks</span><span class="mini-stat-sub">${intakeWeeks} wk intake + 13 wk 90d read</span></div>
-        <div class="mini-stat"><span class="mini-stat-label">Full-Test Max Cover</span><span class="mini-stat-val">${fmtGbp(fullTestCover)}</span><span class="mini-stat-sub">At \u00A311 max liability / treated buyer</span></div>
+        <div class="mini-stat"><span class="mini-stat-label">Time to Conversion Readout</span><span class="mini-stat-val">${totalWeeks} weeks</span><span class="mini-stat-sub">${intakeWeeks} wk intake + 13 wk read (+30d refund &amp; displacement checks)</span></div>
+        <div class="mini-stat"><span class="mini-stat-label">Full-Test Max Cover</span><span class="mini-stat-val">${fmtGbp(fullTestCover)}</span><span class="mini-stat-sub">Planned treated arm (${fmtInt(reqPerArm)} &times; \u00A311 max cover)</span></div>
       `;
     }
 

@@ -38,7 +38,7 @@
             </div>
             <div>
               <dt>Retail Universe</dt>
-              <dd>5,228 B2C Buyers &middot; 710,655 Cleaned Lines</dd>
+              <dd>5,228 Retail-proxy buyers &middot; 710,655 Cleaned Lines</dd>
             </div>
             <div>
               <dt>Capital Constraint</dt>
@@ -139,15 +139,16 @@
             <div class="panel-kicker">Monthly Entrant Cohort Active Retention Matrix (Age Months M+1 to M+12)</div>
             <div class="heatmap-wrap" id="chart-02-heatmap"></div>
             <div class="heatmap-legend">
-              <span>Lower active share</span>
+              <span>&lt;10%</span>
               <div class="heatmap-scale" aria-hidden="true">
-                <i style="background:#F3EFE8"></i>
-                <i style="background:#DCEAE4"></i>
-                <i style="background:#A6CFC0"></i>
-                <i style="background:#5E9E89"></i>
-                <i style="background:#1B4D3E"></i>
+                <i style="background:#F3EFE8" title="&lt;10%"></i>
+                <i style="background:#E3EFEA" title="10%–17%"></i>
+                <i style="background:#BBD9CE" title="17%–25%"></i>
+                <i style="background:#7CB3A0" title="25%–34%"></i>
+                <i style="background:#3F7D6A" title="34%–45%"></i>
+                <i style="background:#1B4D3E" title="&ge;45%"></i>
               </div>
-              <span>Higher active share (50%+)</span>
+              <span>&ge;45% active share (6 tiers: &lt;10 / 10 / 17 / 25 / 34 / &ge;45%)</span>
             </div>
           </div>
 
@@ -171,7 +172,7 @@
           <div class="chart-header">
             <div>
               <h3 class="chart-title">Wholesale Proxy Sensitivity &amp; Final 365-Day Segment Structure</h3>
-              <p class="chart-subtitle">Test how the first-day unit cap changes B2C retail scale, invoice size, concentration, and 90-day repeat rates</p>
+              <p class="chart-subtitle">Test how the first-day unit cap changes retail-proxy scale, invoice size, concentration, and 90-day repeat rates. Segment results below remain fixed at the 1,000-unit baseline.</p>
             </div>
             <div class="segmented-control" role="group" aria-label="Wholesale cap threshold" id="m03-cap-control">
               <button type="button" class="seg-btn" data-cap="0">No cap</button>
@@ -351,8 +352,8 @@
           <div class="protocol-grid">
             <div class="protocol-card">
               <div class="protocol-kicker">01 &middot; Randomisation &amp; ITT</div>
-              <h4>Customer-Level 1:1 Allocation</h4>
-              <p>Independent seeded fair coin per eligible customer with immutable assignment log. Control receives standard comms; treatment adds one &pound;1 contact and a non-transferable &pound;10 voucher expiring on day 90. Analyse all assigned buyers (never restrict to redeemers).</p>
+              <h4>Pilot vs. Confirmatory Allocation</h4>
+              <p><strong>Pilot:</strong> randomly sample 592 of 593 reachable customers into a shuffled balanced 296 / 296 split. <strong>Confirmatory trial:</strong> independent seeded 1:1 coin assignment per eligible customer. Control receives standard comms; treatment adds one &pound;1 contact and a non-transferable &pound;10 voucher expiring on day 90. Analyse all assigned buyers (never restrict to redeemers).</p>
             </div>
             <div class="protocol-card">
               <div class="protocol-kicker">02 &middot; Primary Test &amp; Profit Gate</div>
@@ -376,7 +377,7 @@
       <div class="module-kicker">Appendix &middot; Provenance &amp; Deliverables</div>
       <h2 class="module-headline">Primary Research Files &amp; Methodological Scope</h2>
       <p class="appendix-lead">
-        All figures on this page are rendered directly from audited JSON outputs produced by the reproducible SQL and Python pipeline in this repository.
+        Historical metrics are sourced from audited analytical outputs. Interactive scenarios are calculated using the stated assumptions.
       </p>
 
       <div class="deliverables-grid">
