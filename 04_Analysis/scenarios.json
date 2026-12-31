@@ -1,0 +1,9 @@
+{
+  "budget": 10000,
+  "reach": 0.8,
+  "contact": 1,
+  "voucher": 10,
+  "margin": 0.35,
+  "weekly_eligible": 50,
+  "lift": {"Large basket": 0.05, "At risk": 0.04, "Core": 0.01, "New": 0.04}
+}
