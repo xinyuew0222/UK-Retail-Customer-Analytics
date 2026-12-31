@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From First Order to Loyal Customer | UK E-Commerce Customer Analytics &amp; Budget Strategy</title>
+  <meta name="description" content="An interactive customer analytics, retention, wholesale separation, £10,000 marketing budget allocation, and A/B testing case study built on the UCI Online Retail II UK dataset." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231A1A1A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23FAF8F5'%3ER%3C/text%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Publication Masthead -->
+  <header class="masthead" id="top">
+    <div class="container">
+      <div class="masthead-bar">
+        <span class="masthead-kicker">Customer Analytics &amp; Growth Strategy &middot; UK Online Retail II</span>
+        <span class="masthead-meta">Historical Window: Dec 2009 – Dec 2011 &middot; Reporting Currency: GBP (&pound;)</span>
+      </div>
+
+      <div class="masthead-hero">
+        <div class="masthead-title-block">
+          <p class="eyebrow">Applied Statistics &amp; Commercial Strategy Case Study</p>
+          <h1 id="report-title">From First Order to Loyal Customer</h1>
+          <p class="masthead-deck" id="report-deck">
+            UK E-Commerce Retention, Customer Value &amp; &pound;10,000 Marketing Budget Allocation Strategy
+          </p>
+        </div>
+        <aside class="masthead-brief" aria-label="Study Scope">
+          <dl class="brief-list">
+            <div>
+              <dt>Primary Dataset</dt>
+              <dd>UCI Online Retail II (UK Subset &middot; CC BY 4.0)</dd>
+            </div>
+            <div>
+              <dt>Retail Universe</dt>
+              <dd>5,228 B2C Buyers &middot; 710,655 Cleaned Lines</dd>
+            </div>
+            <div>
+              <dt>Capital Constraint</dt>
+              <dd>&pound;10,000 Quarterly Retention Budget Cap</dd>
+            </div>
+            <div>
+              <dt>Analytical Standard</dt>
+              <dd>Historical Facts Separated from Scenario Assumptions</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- Executive Key Figures Strip -->
+      <section class="key-figures" id="executive-strip" aria-label="Headline Analytical Indicators"></section>
+    </div>
+  </header>
+
+  <!-- Sticky Chapter Navigation -->
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Report Sections">
+    <div class="container chapter-nav-inner">
+      <a href="#module-01" class="nav-link" data-target="module-01"><span class="nav-num">01</span> Decision brief</a>
+      <a href="#module-02" class="nav-link" data-target="module-02"><span class="nav-num">02</span> Retention &amp; cohorts</a>
+      <a href="#module-03" class="nav-link" data-target="module-03"><span class="nav-num">03</span> Customer value</a>
+      <a href="#module-04" class="nav-link" data-target="module-04"><span class="nav-num">04</span> &pound;10k simulator</a>
+      <a href="#module-05" class="nav-link" data-target="module-05"><span class="nav-num">05</span> A/B power &amp; design</a>
+      <a href="#appendix" class="nav-link" data-target="appendix"><span class="nav-num">&sect;</span> Appendix</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container main-flow">
+
+    <!-- MODULE 01: Decision Brief & Data Audit -->
+    <article class="module-section" id="module-01" data-module="01">
+      <div class="module-grid">
+        <div class="module-copy" id="copy-01"></div>
+        <div class="module-visual">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title" id="chart-title-01">Quarterly &pound;10,000 Budget Decision</h3>
+                <p class="chart-subtitle" id="chart-sub-01">Alternative uses of the same 593 reachable large-basket customers under a &pound;10,000 liability cap</p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Module 01 view">
+                <button type="button" class="seg-btn active" data-m01-view="decision">Budget Decision</button>
+                <button type="button" class="seg-btn" data-m01-view="audit">Data Cleaning Audit</button>
+              </div>
+            </div>
+
+            <div id="m01-panel-decision">
+              <div class="chart-stage" id="chart-01-decision" role="img" aria-label="Comparison of pilot versus conditional rollout budget commitment"></div>
+              <div class="table-wrap compact-table" id="table-01-decision"></div>
+            </div>
+
+            <div id="m01-panel-audit" class="hidden">
+              <div class="chart-stage" id="chart-01-audit" role="img" aria-label="Transaction line cleaning audit from 1,067,371 raw rows to 710,655 UK merchandise lines"></div>
+              <div class="chart-metrics-row" id="metrics-01-audit"></div>
+            </div>
+
+            <footer class="chart-footer" id="footer-01"></footer>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- MODULE 02: Retention & Repurchase Timing -->
+    <article class="module-section" id="module-02" data-module="02">
+      <div class="module-header-full" id="copy-02"></div>
+      <div class="module-visual-full">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title" id="chart-title-02">Observed Repeat Rates by Horizon &amp; First-Order Basket</h3>
+              <p class="chart-subtitle" id="chart-sub-02">Right-censored buyers excluded per horizon &middot; 95% Wilson confidence intervals shown</p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Module 02 chart view">
+              <button type="button" class="seg-btn active" data-m02-view="horizons">Horizons &amp; Baskets</button>
+              <button type="button" class="seg-btn" data-m02-view="heatmap">Cohort Heatmap</button>
+              <button type="button" class="seg-btn" data-m02-view="stability">90-Day Stability</button>
+            </div>
+          </div>
+
+          <div id="m02-panel-horizons">
+            <div class="dual-panel">
+              <div class="sub-panel">
+                <div class="panel-kicker">Panel A &middot; Cumulative Retail Repeat Curve (30–180 Days)</div>
+                <div class="chart-stage" id="chart-02-curve" role="img" aria-label="Cumulative repeat rate across 30, 60, 90, and 180 day horizons"></div>
+              </div>
+              <div class="sub-panel sub-panel-border">
+                <div class="panel-kicker">Panel B &middot; 90-Day Repeat Rate by First-Order Basket Tier</div>
+                <div class="chart-stage" id="chart-02-baskets" role="img" aria-label="90-day repeat rate segmented by initial basket value"></div>
+              </div>
+            </div>
+            <div class="chart-metrics-row" id="metrics-02-timing"></div>
+          </div>
+
+          <div id="m02-panel-heatmap" class="hidden">
+            <div class="panel-kicker">Monthly Entrant Cohort Active Retention Matrix (Age Months M+1 to M+12)</div>
+            <div class="heatmap-wrap" id="chart-02-heatmap"></div>
+            <div class="heatmap-legend">
+              <span>Lower active share</span>
+              <div class="heatmap-scale" aria-hidden="true">
+                <i style="background:#F3EFE8"></i>
+                <i style="background:#DCEAE4"></i>
+                <i style="background:#A6CFC0"></i>
+                <i style="background:#5E9E89"></i>
+                <i style="background:#1B4D3E"></i>
+              </div>
+              <span>Higher active share (50%+)</span>
+            </div>
+          </div>
+
+          <div id="m02-panel-stability" class="hidden">
+            <div class="panel-kicker">90-Day Repeat Rate Across Monthly Entrant Cohorts (with 95% Wilson CI)</div>
+            <div class="chart-stage" id="chart-02-stability" role="img" aria-label="Monthly cohort 90-day repeat rate with 95 percent confidence intervals"></div>
+            <div class="chart-metrics-row" id="metrics-02-robustness"></div>
+          </div>
+
+          <div class="insights-grid" id="insights-02"></div>
+          <footer class="chart-footer" id="footer-02"></footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- MODULE 03: Customer Value & Wholesale Separation -->
+    <article class="module-section" id="module-03" data-module="03">
+      <div class="module-header-full" id="copy-03"></div>
+      <div class="module-visual-full">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">Wholesale Proxy Sensitivity &amp; Final 365-Day Segment Structure</h3>
+              <p class="chart-subtitle">Test how the first-day unit cap changes B2C retail scale, invoice size, concentration, and 90-day repeat rates</p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Wholesale cap threshold" id="m03-cap-control">
+              <button type="button" class="seg-btn" data-cap="0">No cap</button>
+              <button type="button" class="seg-btn" data-cap="500">&ge; 500 u</button>
+              <button type="button" class="seg-btn active" data-cap="1000">&ge; 1,000 u (Base)</button>
+              <button type="button" class="seg-btn" data-cap="2000">&ge; 2,000 u</button>
+            </div>
+          </div>
+
+          <div class="sensitivity-strip" id="m03-sensitivity-strip"></div>
+
+          <div class="dual-panel m03-grid">
+            <div class="sub-panel">
+              <div class="panel-header-inline">
+                <span class="panel-kicker">Gross Sales by December Segment (Final 365 Days)</span>
+                <label class="inline-toggle">
+                  <input type="checkbox" id="m03-include-wholesale" checked />
+                  <span>Show wholesale proxy (83 accts)</span>
+                </label>
+              </div>
+              <div class="chart-stage" id="chart-03-segments" role="img" aria-label="Gross sales and mean invoice value by customer segment"></div>
+            </div>
+            <div class="sub-panel sub-panel-border">
+              <div class="panel-kicker">Segment Value &amp; Commercial Action Matrix</div>
+              <div class="table-wrap compact-table" id="table-03-segments"></div>
+            </div>
+          </div>
+
+          <div class="insights-grid" id="insights-03"></div>
+          <footer class="chart-footer" id="footer-03"></footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- MODULE 04: £10,000 Marketing Budget & Campaign Economics Simulator -->
+    <article class="module-section" id="module-04" data-module="04">
+      <div class="module-header-full" id="copy-04"></div>
+
+      <div class="callout-banner">
+        <span class="callout-tag">Model Boundary</span>
+        <p>
+          <strong>Historical facts vs. campaign assumptions:</strong> Segment sizes, September baseline repeat rates (<em>p</em><sub>0</sub>), and returning basket values are locked to observed UCI transaction records. Campaign reach, conversion lift, voucher value, contact cost, and contribution margin are forward-looking scenario parameters.
+        </p>
+      </div>
+
+      <div class="module-visual-full">
+        <div class="chart-card simulator-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">Interactive &pound;10,000 Marketing Budget &amp; Unit Economics Simulator</h3>
+              <p class="chart-subtitle">Greedy allocation by positive unit contribution under a &pound;10,000 maximum voucher + contact liability cap</p>
+            </div>
+            <div class="preset-bar" role="group" aria-label="Audited scenario presets" id="m04-presets">
+              <button type="button" class="preset-btn active" data-preset="Base">Base (35%)</button>
+              <button type="button" class="preset-btn" data-preset="Half lift">Half Lift</button>
+              <button type="button" class="preset-btn" data-preset="Thin margin">Thin Margin (25%)</button>
+              <button type="button" class="preset-btn" data-preset="High margin">High Margin (45%)</button>
+            </div>
+          </div>
+
+          <!-- Controls Grid -->
+          <div class="sim-controls-grid">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sim-margin">Pre-offer contribution margin</label>
+                <span class="control-val" id="val-margin">35%</span>
+              </div>
+              <input type="range" id="sim-margin" min="20" max="55" step="1" value="35" />
+            </div>
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sim-lift-lb">Large basket lift (pp)</label>
+                <span class="control-val" id="val-lift-lb">+5.0 pp</span>
+              </div>
+              <input type="range" id="sim-lift-lb" min="0" max="10" step="0.5" value="5" />
+            </div>
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sim-lift-ar">At risk lift (pp)</label>
+                <span class="control-val" id="val-lift-ar">+4.0 pp</span>
+              </div>
+              <input type="range" id="sim-lift-ar" min="0" max="10" step="0.5" value="4" />
+            </div>
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sim-voucher">Voucher value (&pound;)</label>
+                <span class="control-val" id="val-voucher">&pound;10</span>
+              </div>
+              <input type="range" id="sim-voucher" min="5" max="25" step="1" value="10" />
+            </div>
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sim-contact">Contact cost (&pound;)</label>
+                <span class="control-val" id="val-contact">&pound;1.00</span>
+              </div>
+              <input type="range" id="sim-contact" min="0.5" max="3" step="0.25" value="1" />
+            </div>
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="sim-reach">Reachable share (%)</label>
+                <span class="control-val" id="val-reach">80%</span>
+              </div>
+              <input type="range" id="sim-reach" min="50" max="100" step="5" value="80" />
+            </div>
+          </div>
+
+          <!-- Live Allocation Summary Bar -->
+          <div class="sim-summary-strip" id="sim-summary-strip"></div>
+          <div class="budget-bar-wrap" id="sim-budget-bar"></div>
+
+          <!-- Dual Charts -->
+          <div class="dual-panel">
+            <div class="sub-panel">
+              <div class="panel-kicker">Modelled Incremental Profit per Contact (&pound;)</div>
+              <div class="chart-stage" id="chart-04-profit" role="img" aria-label="Modelled incremental profit per contact by segment"></div>
+            </div>
+            <div class="sub-panel sub-panel-border">
+              <div class="panel-kicker">Assumed Lift vs. Break-Even Lift Threshold (pp)</div>
+              <div class="chart-stage" id="chart-04-breakeven" role="img" aria-label="Comparison of assumed lift against break-even lift per segment"></div>
+            </div>
+          </div>
+
+          <!-- Live Detailed Table -->
+          <div class="table-wrap" id="table-04-sim"></div>
+
+          <div class="insights-grid" id="insights-04"></div>
+          <footer class="chart-footer" id="footer-04"></footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- MODULE 05: A/B Experiment Design & Statistical Power -->
+    <article class="module-section" id="module-05" data-module="05">
+      <div class="module-header-full">
+        <div class="module-kicker">Module 05 &middot; Experimental Validation</div>
+        <h2 class="module-headline">Why a &pound;3,256 Pilot Cannot Prove a 5-Point Lift</h2>
+        <p class="module-standfirst">
+          The current pool of 593 reachable large-basket customers yields only 296 per arm &mdash; delivering 25.1% statistical power for a 5.0 pp effect (MDE 11.1 pp). Use the pilot to validate delivery and attribution, then run a powered confirmatory test on fresh entrants.
+        </p>
+      </div>
+
+      <div class="module-visual-full">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">Two-Proportion Power Curve &amp; Confirmatory Sample Calculator</h3>
+              <p class="chart-subtitle">Large basket baseline <em>p</em><sub>0</sub> = 31.22% &middot; Two-sided &alpha; = 5% &middot; Equal 1:1 customer randomisation</p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Audited lift benchmarks" id="m05-lift-presets">
+              <button type="button" class="seg-btn" data-lift="3">3.0 pp</button>
+              <button type="button" class="seg-btn active" data-lift="5">5.0 pp (Base)</button>
+              <button type="button" class="seg-btn" data-lift="8">8.0 pp</button>
+            </div>
+          </div>
+
+          <div class="sim-controls-grid power-controls">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="pwr-lift">Target absolute lift (pp)</label>
+                <span class="control-val" id="val-pwr-lift">+5.0 pp</span>
+              </div>
+              <input type="range" id="pwr-lift" min="2" max="12" step="0.5" value="5" />
+            </div>
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="pwr-weekly">Weekly eligible entrants</label>
+                <span class="control-val" id="val-pwr-weekly">50 / week</span>
+              </div>
+              <input type="range" id="pwr-weekly" min="20" max="150" step="5" value="50" />
+            </div>
+          </div>
+
+          <div class="chart-stage" id="chart-05-power" role="img" aria-label="Statistical power curve by sample size per arm"></div>
+          <div class="chart-metrics-row" id="metrics-05-power"></div>
+
+          <!-- Experiment Protocol Governance Cards -->
+          <div class="protocol-grid">
+            <div class="protocol-card">
+              <div class="protocol-kicker">01 &middot; Randomisation &amp; ITT</div>
+              <h4>Customer-Level 1:1 Allocation</h4>
+              <p>Independent seeded fair coin per eligible customer with immutable assignment log. Control receives standard comms; treatment adds one &pound;1 contact and a non-transferable &pound;10 voucher expiring on day 90. Analyse all assigned buyers (never restrict to redeemers).</p>
+            </div>
+            <div class="protocol-card">
+              <div class="protocol-kicker">02 &middot; Primary Test &amp; Profit Gate</div>
+              <h4>Conversion + Contribution Hurdle</h4>
+              <p>Primary metric: any UK merchandise purchase on days 1–90, evaluated via two-sided pooled z-test (&alpha; = 5%) with 95% Newcombe CI after a 30-day refund reconciliation. Scale only if conversion passes, lift exceeds break-even, and 10,000-draw bootstrap contribution CI &gt; &pound;0.</p>
+            </div>
+            <div class="protocol-card">
+              <div class="protocol-kicker">03 &middot; Guardrails &amp; Displacement</div>
+              <h4>Operational Risk Limits</h4>
+              <p>Daily exact binomial SRM check (pause if <em>p</em> &lt; 0.001). Proposed pause thresholds vs. control: opt-outs <strong>+0.5 pp</strong>, complaints <strong>+0.2 pp</strong>, return incidence <strong>+2.0 pp</strong>. Inspect days 91–180 for pull-forward sales displacement before broad rollout.</p>
+            </div>
+          </div>
+
+          <footer class="chart-footer" id="footer-05"></footer>
+        </div>
+      </div>
+    </article>
+
+    <!-- APPENDIX -->
+    <section class="appendix-section" id="appendix">
+      <div class="module-kicker">Appendix &middot; Provenance &amp; Deliverables</div>
+      <h2 class="module-headline">Primary Research Files &amp; Methodological Scope</h2>
+      <p class="appendix-lead">
+        All figures on this page are rendered directly from audited JSON outputs produced by the reproducible SQL and Python pipeline in this repository.
+      </p>
+
+      <div class="deliverables-grid">
+        <a class="deliverable-card" href="https://github.com/xinyuew0222/UK-Retail-Customer-Analytics/blob/main/06_Report/Executive_Brief.pdf" target="_blank" rel="noopener">
+          <span class="deliv-type">PDF &middot; 4 Pages</span>
+          <strong>Executive Research Brief</strong>
+          <span class="deliv-desc">Publication-grade English brief covering retention, segmentation, unit economics, and pilot recommendation.</span>
+        </a>
+        <a class="deliverable-card" href="https://github.com/xinyuew0222/UK-Retail-Customer-Analytics/blob/main/03_Data/Processed/analytics.json" target="_blank" rel="noopener">
+          <span class="deliv-type">JSON &middot; Audited Data</span>
+          <strong>Unified Analytics Export</strong>
+          <span class="deliv-desc">Single structured source of truth for cleaning audit, cohorts, segments, allocation scenarios, and power tables.</span>
+        </a>
+        <a class="deliverable-card" href="https://github.com/xinyuew0222/UK-Retail-Customer-Analytics/blob/main/05_AB_Testing/Experiment.md" target="_blank" rel="noopener">
+          <span class="deliv-type">Protocol &middot; A/B Test</span>
+          <strong>Confirmatory Experiment Design</strong>
+          <span class="deliv-desc">Enrolment rules, SRM alarms, Newcombe intervals, bootstrap profit gate, and feasibility pilot specification.</span>
+        </a>
+        <a class="deliverable-card" href="https://github.com/xinyuew0222/UK-Retail-Customer-Analytics/blob/main/04_Analysis/README.md" target="_blank" rel="noopener">
+          <span class="deliv-type">SQL &amp; Python</span>
+          <strong>Reproducible Analysis Pipeline</strong>
+          <span class="deliv-desc">Metric definitions, DuckDB/SQLite queries, wholesale sensitivity checks, and automated SHA-256 verification.</span>
+        </a>
+      </div>
+
+      <div class="source-footnote" id="source-footnote"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>From First Order to Loyal Customer &middot; UK Retail Customer Analytics</span>
+      <div class="footer-links">
+        <a href="https://github.com/xinyuew0222/UK-Retail-Customer-Analytics" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://doi.org/10.24432/C5CG6D" target="_blank" rel="noopener">UCI Dataset DOI</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="./data-bundle.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
