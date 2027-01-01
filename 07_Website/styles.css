@@ -968,3 +968,205 @@ input[type="range"] {
   .key-figures, .deliverables-grid { grid-template-columns: 1fr; }
   .callout-banner { flex-direction: column; gap: 8px; }
 }
+
+
+/* ==========================================================================
+   Boutique Investment Bank / Luxury Editorial Lookbook Upgrade
+   Signature Palette: Deep Botanical Forest (#0C231D) + Champagne Gold (#C8A96E) + Warm Ivory (#FAF8F4)
+   ========================================================================== */
+
+:root {
+  --bg-paper: #FAF8F4;
+  --hero-forest-deep: #0A1E19;
+  --hero-forest-mid: #14352C;
+  --accent-gold: #C8A96E;
+  --shadow-editorial: 0 14px 36px rgba(10, 30, 25, 0.055), 0 2px 6px rgba(10, 30, 25, 0.03);
+  --shadow-hover: 0 20px 44px rgba(10, 30, 25, 0.085), 0 4px 10px rgba(10, 30, 25, 0.04);
+}
+
+@keyframes fadeUpSoft {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Full-bleed Deep Botanical Forest Hero Masthead */
+.masthead {
+  background:
+    radial-gradient(920px 420px at 85% -10%, rgba(200, 169, 110, 0.15), transparent 62%),
+    radial-gradient(640px 380px at 8% 100%, rgba(27, 94, 75, 0.25), transparent 60%),
+    linear-gradient(155deg, var(--hero-forest-deep) 0%, var(--hero-forest-mid) 100%);
+  border-top: 3px solid var(--accent-gold);
+  color: #FAF8F4;
+  padding-top: 22px;
+  padding-bottom: 46px;
+}
+
+.masthead-bar {
+  border-bottom: 1px solid rgba(250, 248, 244, 0.14);
+  color: rgba(250, 248, 244, 0.68);
+  padding-bottom: 16px;
+}
+
+.masthead-back {
+  color: var(--accent-gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity var(--transition-fast);
+}
+
+.masthead-back:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.bar-sep {
+  margin: 0 6px;
+  opacity: 0.45;
+}
+
+.masthead-hero {
+  padding: 46px 0 40px;
+  border-bottom: 1px solid rgba(200, 169, 110, 0.34);
+  animation: fadeUpSoft 520ms ease both;
+}
+
+.masthead .eyebrow {
+  color: var(--accent-gold);
+  letter-spacing: 0.16em;
+}
+
+.masthead-title-block h1 {
+  color: #FFFFFF;
+  font-size: clamp(2.35rem, 4.6vw, 3.55rem);
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+}
+
+.masthead-deck {
+  color: rgba(250, 248, 244, 0.84);
+  font-size: 1.18rem;
+  line-height: 1.62;
+}
+
+.masthead-brief {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(250, 248, 244, 0.12);
+  border-left: 2px solid var(--accent-gold);
+  border-radius: 4px;
+  padding: 20px 22px;
+  backdrop-filter: blur(8px);
+}
+
+.brief-list dt {
+  color: rgba(200, 169, 110, 0.9);
+}
+
+.brief-list dd {
+  color: #FAF8F4;
+}
+
+/* Dark Glass Executive KPI Strip */
+.key-figures {
+  margin-top: 26px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(250, 248, 244, 0.12);
+  border-top: 2px solid var(--accent-gold);
+  border-bottom: 1px solid rgba(250, 248, 244, 0.12);
+  border-radius: 4px;
+  overflow: hidden;
+  animation: fadeUpSoft 650ms ease 90ms both;
+}
+
+.kf-item {
+  padding: 20px 18px;
+  border-right: 1px solid rgba(250, 248, 244, 0.1);
+  transition: background var(--transition-fast);
+}
+
+.kf-item:first-child { padding-left: 20px; }
+.kf-item:last-child { padding-right: 20px; }
+
+.kf-item:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.kf-label { color: rgba(250, 248, 244, 0.66); }
+.kf-value { color: #FFFFFF; }
+.kf-value.pos { color: #7AD3B5; }
+.kf-value.neg { color: #F29AAA; }
+.kf-note { color: rgba(250, 248, 244, 0.68); }
+
+/* Refined Sticky Chapter Nav */
+.chapter-nav {
+  background: rgba(250, 248, 244, 0.94);
+  border-bottom: 1px solid var(--rule-hairline);
+  box-shadow: 0 4px 18px rgba(10, 30, 25, 0.04);
+}
+
+.nav-link.active {
+  color: var(--hero-forest-deep);
+  border-bottom-color: var(--accent-gold);
+}
+
+/* Elevated Editorial Cards & Breathing Room */
+.module-section {
+  padding: 68px 0 70px;
+}
+
+.chart-card,
+.sim-card,
+.protocol-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(201, 193, 182, 0.55);
+  border-top: 2px solid var(--hero-forest-deep);
+  border-radius: 5px;
+  box-shadow: var(--shadow-editorial);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.chart-card:hover,
+.sim-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.segmented-control {
+  background: var(--bg-tinted);
+  padding: 3px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-hairline);
+}
+
+.seg-btn {
+  border-radius: 3px;
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.seg-btn.active {
+  background: var(--hero-forest-deep);
+  color: #FAF8F4;
+  box-shadow: 0 2px 6px rgba(10, 30, 25, 0.16);
+}
+
+.mini-stat,
+.sim-kpi {
+  border-radius: 4px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.mini-stat:hover,
+.sim-kpi:hover {
+  border-color: var(--accent-gold);
+  transform: translateY(-1px);
+}
+
+input[type="range"] {
+  accent-color: var(--accent-pine);
+  cursor: pointer;
+}
+
+.preset-btn.active {
+  background: var(--hero-forest-deep);
+  color: #FAF8F4;
+  border-color: var(--hero-forest-deep);
+}
