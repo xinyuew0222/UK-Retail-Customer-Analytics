@@ -969,204 +969,300 @@ input[type="range"] {
   .callout-banner { flex-direction: column; gap: 8px; }
 }
 
-
 /* ==========================================================================
-   Boutique Investment Bank / Luxury Editorial Lookbook Upgrade
-   Signature Palette: Deep Botanical Forest (#0C231D) + Champagne Gold (#C8A96E) + Warm Ivory (#FAF8F4)
+   Steep Editorial Analytics Theme (Serif Analytics on Warm Paper)
    ========================================================================== */
 
 :root {
-  --bg-paper: #FAF8F4;
-  --hero-forest-deep: #0A1E19;
-  --hero-forest-mid: #14352C;
-  --accent-gold: #C8A96E;
-  --shadow-editorial: 0 14px 36px rgba(10, 30, 25, 0.055), 0 2px 6px rgba(10, 30, 25, 0.03);
-  --shadow-hover: 0 20px 44px rgba(10, 30, 25, 0.085), 0 4px 10px rgba(10, 30, 25, 0.04);
+  --color-ink-black: #17191c;
+  --color-paper-white: #ffffff;
+  --color-mist-gray: #f2f2f3;
+  --color-fog-white: #fafafb;
+  --color-slate-gray: #777b86;
+  --color-ash-gray: #979799;
+  --color-smoke-gray: #a3a6af;
+  --color-blush-peach: #fbe1d1;
+  --color-sienna-brown: #5d2a1a;
+
+  --bg-paper: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-tinted: #f2f2f3;
+  --bg-muted: #fafafb;
+  --ink-primary: #17191c;
+  --ink-secondary: #17191c;
+  --ink-muted: #777b86;
+  --ink-faint: #979799;
+  --rule-strong: #17191c;
+  --rule-medium: #e5e5e7;
+  --rule-hairline: #ececef;
+
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --container-max: 1200px;
+  --shadow-artifact: 0 0 0 1px rgba(4, 23, 43, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
 }
 
-@keyframes fadeUpSoft {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+html, body {
+  background-color: var(--color-paper-white);
+  color: var(--color-ink-black);
+  font-family: var(--font-sans);
 }
 
-/* Full-bleed Deep Botanical Forest Hero Masthead */
+/* Whisper-quiet light paper masthead */
 .masthead {
-  background:
-    radial-gradient(920px 420px at 85% -10%, rgba(200, 169, 110, 0.15), transparent 62%),
-    radial-gradient(640px 380px at 8% 100%, rgba(27, 94, 75, 0.25), transparent 60%),
-    linear-gradient(155deg, var(--hero-forest-deep) 0%, var(--hero-forest-mid) 100%);
-  border-top: 3px solid var(--accent-gold);
-  color: #FAF8F4;
-  padding-top: 22px;
-  padding-bottom: 46px;
+  background: var(--color-paper-white);
+  border-top: none;
+  padding-top: 24px;
+  padding-bottom: 56px;
 }
 
 .masthead-bar {
-  border-bottom: 1px solid rgba(250, 248, 244, 0.14);
-  color: rgba(250, 248, 244, 0.68);
+  border-bottom: 1px solid #ececef;
   padding-bottom: 16px;
+  color: var(--color-ash-gray);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .masthead-back {
-  color: var(--accent-gold);
+  color: var(--color-ink-black);
   text-decoration: none;
-  font-weight: 600;
-  transition: opacity var(--transition-fast);
+  font-weight: 500;
 }
 
 .masthead-back:hover {
-  opacity: 0.8;
   text-decoration: underline;
 }
 
 .bar-sep {
-  margin: 0 6px;
-  opacity: 0.45;
+  margin: 0 8px;
+  color: var(--color-smoke-gray);
 }
 
 .masthead-hero {
-  padding: 46px 0 40px;
-  border-bottom: 1px solid rgba(200, 169, 110, 0.34);
-  animation: fadeUpSoft 520ms ease both;
+  padding: 56px 0 44px;
+  border-bottom: none;
+  gap: 48px;
+  align-items: start;
 }
 
-.masthead .eyebrow {
-  color: var(--accent-gold);
-  letter-spacing: 0.16em;
+.eyebrow {
+  color: var(--color-ash-gray);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 14px;
+}
+
+/* Signature Steep Serif: regular weight 400 ONLY, tight negative tracking */
+.masthead-title-block h1,
+.module-copy h2,
+.module-header-full h2,
+.appendix-header h2 {
+  font-family: var(--font-display);
+  font-weight: 400 !important;
+  color: var(--color-ink-black);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
 }
 
 .masthead-title-block h1 {
-  color: #FFFFFF;
-  font-size: clamp(2.35rem, 4.6vw, 3.55rem);
-  letter-spacing: -0.02em;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+  font-size: clamp(2.75rem, 5.2vw, 4rem);
+  margin-bottom: 18px;
 }
 
 .masthead-deck {
-  color: rgba(250, 248, 244, 0.84);
-  font-size: 1.18rem;
-  line-height: 1.62;
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-slate-gray);
 }
 
+/* Rare Editorial Blush Peach Callout Card (1 per page in Hero Scope) */
 .masthead-brief {
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(250, 248, 244, 0.12);
-  border-left: 2px solid var(--accent-gold);
-  border-radius: 4px;
-  padding: 20px 22px;
-  backdrop-filter: blur(8px);
+  background: var(--color-blush-peach);
+  border: none;
+  border-radius: 24px;
+  padding: 28px 28px;
+}
+
+.brief-list {
+  gap: 14px;
 }
 
 .brief-list dt {
-  color: rgba(200, 169, 110, 0.9);
+  color: var(--color-sienna-brown);
+  opacity: 0.78;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .brief-list dd {
-  color: #FAF8F4;
+  color: var(--color-sienna-brown);
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
-/* Dark Glass Executive KPI Strip */
+/* Floating White Artifact Executive Strip */
 .key-figures {
-  margin-top: 26px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(250, 248, 244, 0.12);
-  border-top: 2px solid var(--accent-gold);
-  border-bottom: 1px solid rgba(250, 248, 244, 0.12);
-  border-radius: 4px;
+  background: var(--color-paper-white);
+  border: none;
+  border-radius: 20px;
+  box-shadow: var(--shadow-artifact);
   overflow: hidden;
-  animation: fadeUpSoft 650ms ease 90ms both;
+  margin-top: 8px;
 }
 
 .kf-item {
-  padding: 20px 18px;
-  border-right: 1px solid rgba(250, 248, 244, 0.1);
-  transition: background var(--transition-fast);
+  padding: 22px 20px;
+  border-right: 1px solid #f0f0f2;
 }
 
-.kf-item:first-child { padding-left: 20px; }
-.kf-item:last-child { padding-right: 20px; }
+.kf-item:first-child { padding-left: 24px; }
+.kf-item:last-child { border-right: none; padding-right: 24px; }
 
-.kf-item:hover {
-  background: rgba(255, 255, 255, 0.045);
+.kf-label {
+  color: var(--color-ash-gray);
+  font-size: 0.74rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
-.kf-label { color: rgba(250, 248, 244, 0.66); }
-.kf-value { color: #FFFFFF; }
-.kf-value.pos { color: #7AD3B5; }
-.kf-value.neg { color: #F29AAA; }
-.kf-note { color: rgba(250, 248, 244, 0.68); }
+.kf-value {
+  font-family: var(--font-sans);
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-ink-black);
+}
 
-/* Refined Sticky Chapter Nav */
+.kf-value.pos { color: var(--color-ink-black); }
+.kf-value.neg { color: var(--color-sienna-brown); }
+
+.kf-note {
+  color: var(--color-slate-gray);
+  font-size: 0.78rem;
+}
+
+/* Whisper-quiet Sticky Nav */
 .chapter-nav {
-  background: rgba(250, 248, 244, 0.94);
-  border-bottom: 1px solid var(--rule-hairline);
-  box-shadow: 0 4px 18px rgba(10, 30, 25, 0.04);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #f0f0f2;
+  border-bottom: 1px solid #f0f0f2;
 }
 
+.nav-link {
+  color: var(--color-slate-gray);
+  font-size: 0.85rem;
+  font-weight: 400;
+  padding: 14px 16px;
+}
+
+.nav-link:hover,
 .nav-link.active {
-  color: var(--hero-forest-deep);
-  border-bottom-color: var(--accent-gold);
+  color: var(--color-ink-black);
+  border-bottom-color: var(--color-ink-black);
+  font-weight: 500;
 }
 
-/* Elevated Editorial Cards & Breathing Room */
+/* Alternating Fog / White Editorial Rhythm & Generous 80px Breathing Room */
+.main-flow {
+  padding-top: 0;
+  padding-bottom: 96px;
+}
+
 .module-section {
-  padding: 68px 0 70px;
+  padding: 80px 0;
+  border-bottom: 1px solid #f0f0f2;
 }
 
+.module-section:last-of-type {
+  border-bottom: 1px solid #ececef;
+}
+
+/* Floating Product Artifact Chart & Simulator Surfaces (20px radius, subtle-3 shadow) */
 .chart-card,
-.sim-card,
-.protocol-card {
-  background: var(--bg-surface);
-  border: 1px solid rgba(201, 193, 182, 0.55);
-  border-top: 2px solid var(--hero-forest-deep);
-  border-radius: 5px;
-  box-shadow: var(--shadow-editorial);
-  transition: transform 200ms ease, box-shadow 200ms ease;
+.sim-card {
+  background: var(--color-paper-white);
+  border: none;
+  border-radius: 20px;
+  box-shadow: var(--shadow-artifact);
+  padding: 28px 28px 24px;
 }
 
-.chart-card:hover,
-.sim-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
-}
-
-.segmented-control {
-  background: var(--bg-tinted);
-  padding: 3px;
-  border-radius: 4px;
-  border: 1px solid var(--rule-hairline);
-}
-
-.seg-btn {
-  border-radius: 3px;
-  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.seg-btn.active {
-  background: var(--hero-forest-deep);
-  color: #FAF8F4;
-  box-shadow: 0 2px 6px rgba(10, 30, 25, 0.16);
+/* Flat Mist Gray Neutral Cards (24px radius, NO shadow, NO border) */
+.mini-stat,
+.sim-kpi,
+.field-card,
+.protocol-card,
+.editorial-details {
+  background: var(--color-mist-gray);
+  border: none !important;
+  border-radius: 24px !important;
+  box-shadow: none !important;
 }
 
 .mini-stat,
 .sim-kpi {
-  border-radius: 4px;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  border-radius: 16px !important;
+  padding: 16px 18px;
 }
 
-.mini-stat:hover,
-.sim-kpi:hover {
-  border-color: var(--accent-gold);
-  transform: translateY(-1px);
+/* Steep Signature Pill Controls (9999px radius) */
+.segmented-control {
+  background: var(--color-mist-gray);
+  border: none;
+  border-radius: 9999px;
+  padding: 4px;
+}
+
+.seg-btn,
+.preset-btn,
+.chip-btn,
+.btn-primary,
+.btn-secondary {
+  border-radius: 9999px !important;
+  font-weight: 400;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.seg-btn.active,
+.preset-btn.active,
+.chip-btn.active {
+  background: var(--color-ink-black) !important;
+  color: var(--color-paper-white) !important;
+  border-color: var(--color-ink-black) !important;
+}
+
+.preset-btn,
+.chip-btn {
+  background: transparent;
+  color: var(--color-ink-black);
+  border: 1px solid var(--color-ink-black);
 }
 
 input[type="range"] {
-  accent-color: var(--accent-pine);
-  cursor: pointer;
+  accent-color: var(--color-ink-black);
 }
 
-.preset-btn.active {
-  background: var(--hero-forest-deep);
-  color: #FAF8F4;
-  border-color: var(--hero-forest-deep);
+/* Clean Typographic Tables */
+.editorial-table th {
+  color: var(--color-ash-gray);
+  font-weight: 500;
+  border-bottom: 1px solid #e5e5e7;
+  background: transparent;
+}
+
+.editorial-table td {
+  border-bottom: 1px solid #f0f0f2;
 }
